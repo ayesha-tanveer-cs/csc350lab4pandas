@@ -103,23 +103,38 @@ print("\nBig and Small Orders:")
 print(df["size"].value_counts())
 # =====================================================================
 
-
-
 # Task 4: Data Cleaning
 print("\n=== Task 4 ===")
 
 # 4a. Read sales_messy.csv
+m = pd.read_csv("sales_messy.csv")
 
+print("\nMissing Values:")
+print(m.isnull().sum())
 
 # 4b. Remove duplicate rows
+m = m.drop_duplicates()
 
 # 4c. Fix city names
-
+m["city"] = m["city"].str.strip().str.title()
 
 # 4d. Convert qty to numbers
+m["qty"] = pd.to_numeric(m["qty"], errors="coerce")
 
 # 4e. Fill missing prices with median
+m["price"] = m["price"].fillna(m["price"].median())
 
 # 4f. Drop rows with remaining missing values
+m = m.dropna()
+
+print("\nCleaned Data:")
+print(m)
+
+print("\nShape:")
+print(m.shape)
 
 # 4g. Save cleaned data
+m.to_csv("sales_clean.csv", index=False)
+
+print("\nFile saved successfully!")
+
