@@ -72,67 +72,39 @@ print(df.nlargest(3, "qty")[["product", "qty"]])
 print("\n=== Task 3 ===")
 
 # 3a. Add revenue column and print total revenue
-df["revenue"] = df["qty"] * df["price"]
 
-print("\nTotal Revenue:")
-print(df["revenue"].sum())
 
 # 3b. Total revenue for each category
-print("\nRevenue by Category:")
-print(df.groupby("category")["revenue"].sum())
+
 
 # 3c. Total revenue for each city, largest first
-print("\nRevenue by City:")
-print(df.groupby("city")["revenue"].sum().sort_values(ascending=False))
+
 
 # 3d. Top 3 products by total qty sold
-print("\nTop 3 Products:")
-print(df.groupby("product")["qty"].sum().nlargest(3))
+
 
 # 3e. Biggest order
-print("\nBiggest Order:")
-index = df["revenue"].idxmax()
 
-print(df.loc[index, ["order_id", "product", "revenue"]])
 
 # 3f. Add size column
-df["size"] = np.where(df["revenue"] >= 3000, "Big", "Small")
 
-print("\nBig and Small Orders:")
-print(df["size"].value_counts())
 # =====================================================================
 
 # Task 4: Data Cleaning
 print("\n=== Task 4 ===")
 
 # 4a. Read sales_messy.csv
-m = pd.read_csv("sales_messy.csv")
 
-print("\nMissing Values:")
-print(m.isnull().sum())
 
 # 4b. Remove duplicate rows
-m = m.drop_duplicates()
 
 # 4c. Fix city names
-m["city"] = m["city"].str.strip().str.title()
+
 
 # 4d. Convert qty to numbers
-m["qty"] = pd.to_numeric(m["qty"], errors="coerce")
 
 # 4e. Fill missing prices with median
-m["price"] = m["price"].fillna(m["price"].median())
 
 # 4f. Drop rows with remaining missing values
-m = m.dropna()
-
-print("\nCleaned Data:")
-print(m)
-
-print("\nShape:")
-print(m.shape)
 
 # 4g. Save cleaned data
-m.to_csv("sales_clean.csv", index=False)
-
-print("\nFile saved successfully!")
