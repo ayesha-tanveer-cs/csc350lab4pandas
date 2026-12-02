@@ -68,27 +68,42 @@ print(df.nlargest(3, "qty")[["product", "qty"]])
 # =====================================================================
 
 
+
 # Task 3: Analyse
 print("\n=== Task 3 ===")
 
 # 3a. Add revenue column and print total revenue
+df["revenue"] = df["qty"] * df["price"]
 
+print("\nTotal Revenue:")
+print(df["revenue"].sum())
 
 # 3b. Total revenue for each category
-
+print("\nRevenue by Category:")
+print(df.groupby("category")["revenue"].sum())
 
 # 3c. Total revenue for each city, largest first
-
+print("\nRevenue by City:")
+print(df.groupby("city")["revenue"].sum().sort_values(ascending=False))
 
 # 3d. Top 3 products by total qty sold
-
+print("\nTop 3 Products:")
+print(df.groupby("product")["qty"].sum().nlargest(3))
 
 # 3e. Biggest order
+print("\nBiggest Order:")
+index = df["revenue"].idxmax()
 
+print(df.loc[index, ["order_id", "product", "revenue"]])
 
 # 3f. Add size column
+df["size"] = np.where(df["revenue"] >= 3000, "Big", "Small")
 
+print("\nBig and Small Orders:")
+print(df["size"].value_counts())
 # =====================================================================
+
+
 
 # Task 4: Data Cleaning
 print("\n=== Task 4 ===")
